@@ -1,0 +1,12 @@
+llama-server \
+  -m /home/jesniels/models/qwen3.5-4b-q4/Qwen3.5-4B-Q4_K_M.gguf \
+  -a qwen3.5-4b \
+  --host 0.0.0.0 \
+  --port 8080 \
+  -c 65536 \
+  --threads 16 \
+  --threads-batch 16 \
+  --jinja \
+  --reasoning-format none \
+  -ngl 999 \
+  -fa on
