@@ -54,6 +54,29 @@
           }
         },
         {
+          "id": "qwen4-35b-a3b",
+          "name": "Local Qwen4 35B-A3B Q8 256k",
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "input": ["text"],
+          "compat": {
+            "supportsReasoningEffort": true,
+            "requiresReasoningContentOnAssistantMessages": false,
+            "requiresThinkingAsText": false,
+            "thinkingFormat": "openai"
+          }
+        },
+        {
           "id": "devstral-2-123b",
           "name": "Local Devstral 2 123B Q5",
           "contextWindow": 98304,

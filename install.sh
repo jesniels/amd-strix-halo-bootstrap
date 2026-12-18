@@ -17,6 +17,7 @@ steps=(
   "huggingface.sh"
   "toolbox-repo.sh"
   "python.sh"
+  "ai-toolbox-cockpit.sh"
   "kernel-parameters.sh"
   "models-directory.sh"
   "models-json.sh"
