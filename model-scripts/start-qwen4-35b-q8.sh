@@ -6,6 +6,7 @@ source "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/toolbox-check.sh"
 TOOLBOX="llama-rocm-10.0"
 
 MODEL="$HOME/models/qwen4-35b-q8/UD-Q8_K_XL/Qwen4-35B-A3B-UD-Q8_K_XL-00001-of-00002.gguf"
+MMPROJ="$HOME/models/qwen4-35b-q8/mmproj-F16.gguf"
 
 usage() {
   echo "Usage: $(basename "$0") [-y] [--mtp|--no-mtp] [-- llama-server options...]"
@@ -34,6 +35,15 @@ if [[ ! -f "$MODEL" ]]; then
   exit 1
 fi
 
+# The vision projector enables image input. llama.cpp recommends at least 1024
+# tokens per image for Qwen models, to locate things in an image accurately.
+vision_args=()
+if [[ -f "$MMPROJ" ]]; then
+  vision_args=(--mmproj "$MMPROJ" --image-min-tokens 1024)
+else
+  echo "No image input: $MMPROJ not found (run download-qwen4-35b-q8.sh)" >&2
+fi
+
 # The MTP layer is built into the model, so no separate draft model is needed.
 mtp_args=()
 if (( use_mtp )); then
@@ -56,5 +66,6 @@ exec llama-server \
   --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 \
   --reasoning-effort high \
   --jinja \
+  "${vision_args[@]}" \
   "${mtp_args[@]}" \
   "$@"

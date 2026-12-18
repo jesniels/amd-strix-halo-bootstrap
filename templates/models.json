@@ -68,7 +68,7 @@
             "xhigh": "xhigh",
             "max": null
           },
-          "input": ["text"],
+          "input": ["text", "image"],
           "compat": {
             "supportsReasoningEffort": true,
             "requiresReasoningContentOnAssistantMessages": false,
